@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .main {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <h1>Enter your passkey to difuse bomb</h1>
+        <br>
+        <h2 id="timer">10</h2>
+        <br>
+        <input type="text" name="" id="input" class="form-control w-75" placeholder="Enter your passkey"> <br>
+        <button class="btn btn-danger" id="btn" onclick="onClick()">Stop</button> <br>
+        <img src="https://thumbs.dreamstime.com/b/tnt-dynamite-red-bomb-timer-white-background-d-illustration-high-resolution-65794349.jpg" alt="" style="width: 200px; height: 250px;" id="img">
+        <h3 id="msg"></h3>
+    </div>
+    <script>
+        let Timer = document.getElementById("timer");
+        let Msg = document.getElementById("msg");
+        let Img = document.getElementById("img");
+        counter = 10
+        let I = setInterval(()=>{
+            counter-=1;
+            Timer.textContent=counter;
+
+            if(counter === 0){
+                Timer.style.display="none";
+                Msg.textContent="BOOM !! BOOM !!"
+                Msg.style.color="red";
+                img.src="https://static.vecteezy.com/system/resources/previews/041/933/691/non_2x/ai-generated-nuclear-bomb-explosion-isolated-on-transparent-background-free-png.png";
+                clearInterval(I);
+            }
+        },1000);
+        let Ip = document.getElementById("input");
+        function onClick(){
+            if(Ip.value === "Passkey"){
+                Timer.style.display="none";
+                Msg.textContent="Hurry!! Bomb is difused"
+                Msg.style.color="green";
+                img.src="https://img.freepik.com/premium-photo/four-happy-people-jumping-white-background_474601-8228.jpg";
+                clearInterval(I);
+            }
+        }
+    </script>
+</body>
+
+</html>
